@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
 import yfinance as yf
-import pandas_datareader.data as web
 from datetime import date
 import datetime
 
@@ -22,7 +21,7 @@ with col2:
 # Downloading data for SP500
 end = datetime.date.today()
 start = datetime.date(end.year - num_years, end.month, end.day)
-SP500 = web.DataReader(['sp500'], 'fred', start, end)
+SP500 = yf.download('^GSPC', start=start, end=end)
 
 stocks_df = pd.DataFrame()
 
@@ -32,6 +31,7 @@ for stock in stock_list:
 
 stocks_df.reset_index(inplace=True)
 SP500.reset_index(inplace=True)
+SP500 = SP500[['Date', 'Close']]
 SP500.columns = ['Date', 'sp500']
 
 # Fix timezone issues
