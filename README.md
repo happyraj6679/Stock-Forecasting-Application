@@ -55,7 +55,7 @@ Or, use a requirements.txt to streamline setup.
 ⚙️ How to Run
 Clone the repository:
 
-> git clone https://github.com/happyraj6679/Stock_Forecasting_Application.git
+> git clone https://github.com/happyraj6679/Stock-Forecasting-Application
 
 Navigate into the project directory:
 
